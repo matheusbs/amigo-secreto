@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Amigo-secreto da família</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Nunito+Sans:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#170c0e);--ink:light-dark(#22161a,#f6ecea);--mut:light-dark(#6b5a5e,#bba9ab);
+--red:light-dark(#8e1724,#6d1019);--pine:light-dark(#1d5a3c,#5fbf8a);--gold:#f2b632;
+--card:light-dark(#fbf5f3,#24151a);--line:light-dark(#ead9d6,#3d262c);--on:#fff6ef}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Young Serif",Georgia,serif;font-weight:400;line-height:1.05;margin:0}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1100px;margin:0 auto}
+header{background:var(--red);color:var(--on)}
+header .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:center}
+header h1{font-size:clamp(34px,6vw,52px)}
+header p{margin:10px 0 0;max-width:52ch;opacity:.92}
+header svg{width:clamp(110px,18vw,190px);height:auto}
+main .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start}
+@media(max-width:820px){main .wrap{grid-template-columns:minmax(0,1fr)}}
+section{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:clamp(16px,2.4vw,26px)}
+section+section{margin-top:20px}
+h2{font-size:26px;margin-bottom:6px}
+.hint{color:var(--mut);font-size:14px;margin:0 0 14px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+input,select{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;min-height:46px}
+input[type=checkbox]{min-height:0;width:20px;height:20px;accent-color:var(--pine)}
+input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.grow{flex:1 1 180px}
+button,.btn{font:inherit;font-weight:800;font-size:15px;border:0;border-radius:10px;padding:10px 16px;min-height:44px;cursor:pointer;background:var(--pine);color:#fff;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+:root[data-theme=dark] button,:root[data-theme=dark] .btn{color:#0d1f15}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) button,:root:not([data-theme=light]) .btn{color:#0d1f15}}
+button.ghost,.btn.ghost{background:var(--bg);color:var(--ink)!important;border:2px solid var(--ink)}
+button.big{background:var(--red);color:var(--on)!important;font-size:18px;padding:14px 26px;min-height:54px;border-radius:14px}
+button:disabled{opacity:.45;cursor:not-allowed}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;padding:0;list-style:none}
+.chips li{display:flex;align-items:center;gap:4px;background:var(--bg);border:1.5px solid var(--line);border-radius:999px;padding:4px 4px 4px 14px;font-weight:600}
+.chips button{background:transparent;color:var(--ink)!important;min-height:34px;padding:4px 10px;font-size:18px;line-height:1}
+.ex{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-top:1px solid var(--line)}
+.ex:first-child{border-top:0}
+.ex button{background:transparent;color:var(--mut);padding:4px 10px}
+.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}
+label{font-weight:600;font-size:14px;display:grid;gap:4px}
+.check{display:flex;gap:10px;align-items:center;font-weight:600;font-size:15px;margin-top:12px}
+.msg{min-height:1.5em;margin:10px 0 0;font-weight:600;color:var(--red)}
+:root[data-theme=dark] .msg{color:#ff8f8f}
+.sample{font-size:13px;color:var(--mut);margin:10px 0 0}
+.sample button{background:none;color:var(--ink)!important;font-weight:800;padding:0;min-height:0;font-size:13px;text-decoration:underline}
+#res{display:grid;gap:10px;margin-top:6px}
+.giver{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:10px 12px}
+.giver b{font-size:17px}
+.giver small{display:block;color:var(--mut);font-size:13px}
+.copybox{grid-column:1/-1}.copybox[hidden]{display:none}
+.copybox textarea{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(--card);border:2px solid var(--ink);border-radius:10px;padding:10px;resize:vertical}
+.tip{margin:0 0 6px;font-weight:600;font-size:14px}
+.giver .row{gap:6px;justify-content:flex-end}
+.giver button,.giver .btn{font-size:14px;padding:8px 12px}
+@media(max-width:520px){.giver{grid-template-columns:minmax(0,1fr)}.giver .row{justify-content:flex-start}}
+.empty{text-align:center;color:var(--mut);padding:24px 8px}
+.empty svg{width:90px;opacity:.85}
+.confirm{display:none;margin-top:10px;padding:12px;border-radius:10px;background:var(--bg);border:1.5px dashed var(--red)}
+.confirm.on{display:block}
+#over,#reveal{position:fixed;inset:0;z-index:5;display:none;place-items:center;padding:20px;background:var(--red);color:var(--on);text-align:center}
+#over.on,#reveal.on{display:grid}
+.box{max-width:460px;width:100%}
+.box h2{font-size:clamp(30px,6vw,44px);margin:12px 0}
+.box p{opacity:.92}
+.gift{width:150px;margin:0 auto;display:block}
+.name{font-family:"Young Serif",Georgia,serif;font-size:clamp(40px,11vw,72px);line-height:1;color:var(--gold);margin:14px 0 18px;overflow-wrap:anywhere}
+.box button{background:var(--gold);color:#3a1a00!important;font-size:17px;padding:14px 24px;min-height:52px}
+.box button.ghost{background:transparent;color:var(--on)!important;border-color:rgba(255,255,255,.4)}
+.info{display:flex;justify-content:center;gap:18px;flex-wrap:wrap;font-weight:600;margin-bottom:18px}
+.info:empty{display:none}
+footer{color:var(--mut);font-size:13px;text-align:center}
+@media(prefers-reduced-motion:no-preference){.pop{animation:pop .45s cubic-bezier(.2,1.4,.4,1)}@keyframes pop{from{transform:scale(.6);opacity:0}}}
+</style>
+</head>
+<body>
+<header class="band">
+  <div class="wrap">
+    <div>
+      <h1>Amigo-secreto da família</h1>
+      <p>Coloque os nomes e sorteie. Ninguém tira a si mesmo. Cada pessoa recebe um link secreto que mostra só o amigo dela — nem quem organiza fica sabendo.</p>
+    </div>
+    <svg viewBox="0 0 200 170" aria-hidden="true">
+      <ellipse cx="100" cy="160" rx="88" ry="8" fill="#000" opacity=".2"/>
+      <rect x="18" y="78" width="96" height="80" rx="6" fill="#1d5a3c"/>
+      <rect x="18" y="78" width="30" height="80" fill="#164a31"/>
+      <rect x="10" y="62" width="112" height="24" rx="5" fill="#24704b"/>
+      <rect x="57" y="62" width="18" height="96" fill="#f2b632"/>
+      <path d="M66 62c-20-26-44-16-34-2 6 8 22 4 34 2zM66 62c20-26 44-16 34-2-6 8-22 4-34 2z" fill="#f2b632"/>
+      <rect x="112" y="100" width="72" height="58" rx="6" fill="#fff6ef"/>
+      <rect x="112" y="100" width="20" height="58" fill="#efdcd3"/>
+      <rect x="106" y="88" width="84" height="18" rx="4" fill="#fff"/>
+      <rect x="141" y="88" width="14" height="70" fill="#d23a3a"/>
+      <path d="M148 88c-14-18-32-10-24 0 4 5 15 2 24 0zM148 88c14-18 32-10 24 0-4 5-15 2-24 0z" fill="#d23a3a"/>
+      <circle cx="40" cy="30" r="3" fill="#f2b632"/><circle cx="170" cy="40" r="4" fill="#fff6ef"/><circle cx="130" cy="16" r="2.5" fill="#fff6ef"/>
+    </svg>
+  </div>
+</header>
+
+<main class="band">
+  <div class="wrap">
+    <div>
+      <section>
+        <h2>Quem participa</h2>
+        <p class="hint">Digite um nome e aperte Enter. Dá para colar vários de uma vez, separados por vírgula.</p>
+        <form id="addForm" class="row">
+          <input id="nameIn" class="grow" placeholder="Ex.: Tia Lúcia" autocomplete="off" aria-label="Nome do participante">
+          <button type="submit">Adicionar</button>
+        </form>
+        <ul id="chips" class="chips"></ul>
+        <p id="sample" class="sample">Nomes de exemplo — <button id="clearAll" type="button">apagar e começar com a minha família</button></p>
+      </section>
+
+      <section>
+        <h2>Detalhes da troca</h2>
+        <p class="hint">Aparecem para cada pessoa junto com o amigo sorteado.</p>
+        <div class="fields">
+          <label>Valor sugerido<input id="val" placeholder="Ex.: R$ 100"></label>
+          <label>Data da troca<input id="date" placeholder="Ex.: 24/12, na casa da vó"></label>
+        </div>
+      </section>
+    </div>
+
+    <div>
+      <section>
+        <h2>Sorteio</h2>
+        <p class="hint" id="drawHint">Precisa de pelo menos 3 pessoas.</p>
+        <button id="drawBtn" class="big" type="button">Sortear agora</button>
+        <p id="msg" class="msg" role="status"></p>
+        <div id="res"></div>
+        <div id="redoWrap" style="display:none;margin-top:14px">
+          <button id="redo" class="ghost" type="button">Refazer sorteio</button>
+          <div id="confirm" class="confirm">
+            <p style="margin:0 0 10px">Os links já enviados deixam de valer. Refazer mesmo?</p>
+            <div class="row"><button id="redoYes" type="button">Sim, sortear de novo</button><button id="redoNo" class="ghost" type="button">Cancelar</button></div>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h2>Recebeu um código?</h2>
+        <p class="hint">Se o link não abrir, cole aqui o código que veio na mensagem.</p>
+        <form id="codeForm" class="row">
+          <input id="codeIn" class="grow" placeholder="Código" autocomplete="off" aria-label="Código secreto">
+          <button type="submit">Ver meu amigo</button>
+        </form>
+        <p id="codeMsg" class="msg"></p>
+      </section>
+    </div>
+  </div>
+</main>
+<footer class="band">O sorteio fica guardado só neste navegador. Os links levam o resultado embaralhado, para ninguém ver sem querer.</footer>
+
+<div id="over" role="dialog" aria-modal="true">
+  <div class="box" id="overBox"></div>
+</div>
+
+<div id="reveal" role="dialog" aria-modal="true">
+  <div class="box" id="revBox"></div>
+</div>
+
+<script>
+{
+const BASE = '';
+const KEY = 'amigo-secreto-v3';
+const K = [83,97,110,116,97,49,50,35,110,97,116,97,108];
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const giftSvg = '<svg class="gift" viewBox="0 0 120 110" aria-hidden="true"><rect x="12" y="44" width="96" height="62" rx="6" fill="#f2b632"/><rect x="12" y="44" width="28" height="62" fill="#d99a14"/><rect x="6" y="30" width="108" height="20" rx="5" fill="#ffd36a"/><rect x="52" y="30" width="16" height="76" fill="#fff6ef"/><path d="M60 30C42 6 20 16 30 28c6 7 20 3 30 2zM60 30C78 6 100 16 90 28c-6 7-20 3-30 2z" fill="#fff6ef"/></svg>';
+
+let S = {v:3, names:[], ex:[], sample:false, val:'', date:'', noMutual:false, pairs:null, seen:{}};
+
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e) {} };
+
+function enc(o){
+  const b = new TextEncoder().encode(JSON.stringify(o));
+  let h = 's';
+  b.forEach((x,i) => h += (x ^ K[i % K.length]).toString(16).padStart(2,'0'));
+  return h;
+}
+function dec(t){
+  try {
+    t = String(t).trim().replace(/^.*#/, '');
+    if (!/^s([0-9a-f]{2})+$/i.test(t)) return null;
+    const h = t.slice(1), b = new Uint8Array(h.length/2);
+    for (let i=0;i<b.length;i++) b[i] = parseInt(h.substr(i*2,2),16) ^ K[i % K.length];
+    const o = JSON.parse(new TextDecoder().decode(b));
+    return o && o.g && o.r ? o : null;
+  } catch(e) { return null; }
+}
+const link = t => (BASE || location.href.split('#')[0]) + '#' + t;
+
+function shuffle(a){ a=a.slice(); for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; }
+
+function solve(names, ex, noMutual){
+  const bad = new Set(ex.map(p => p[0]+'\u0000'+p[1]));
+  const order = shuffle(names), res = {}, used = new Set();
+  let steps = 0;
+  function go(i){
+    if (i === order.length) return true;
+    if (++steps > 300000) return false;
+    const g = order[i];
+    for (const r of shuffle(names)) {
+      if (r === g || used.has(r) || bad.has(g+'\u0000'+r)) continue;
+      if (noMutual && res[r] === g) continue;
+      res[g] = r; used.add(r);
+      if (go(i+1)) return true;
+      delete res[g]; used.delete(r);
+    }
+    return false;
+  }
+  return go(0) ? res : null;
+}
+
+function renderNames(){
+  $('chips').innerHTML = S.names.map((n,i) => `<li>${esc(n)}<button type="button" data-rm="${i}" aria-label="Remover ${esc(n)}">×</button></li>`).join('');
+  $('sample').style.display = S.sample ? '' : 'none';
+  $('drawHint').textContent = S.names.length < 3 ? 'Precisa de pelo menos 3 pessoas.' : `${S.names.length} pessoas no sorteio.`;
+}
+
+function renderRes(){
+  const p = S.pairs;
+  $('drawBtn').style.display = p ? 'none' : '';
+  $('redoWrap').style.display = p ? '' : 'none';
+  if (!p) {
+    $('res').innerHTML = `<div class="empty">${giftSvg}<p>O resultado aparece aqui, com um link secreto para cada pessoa.</p></div>`;
+    return;
+  }
+  const seen = Object.keys(S.seen).length;
+  $('res').innerHTML = `<p class="hint" style="margin:0 0 4px">Envie a cada pessoa o link dela. ${seen ? `${seen} de ${Object.keys(p).length} já viram aqui no aparelho.` : 'Ou passe o aparelho de mão em mão.'}</p>` +
+    Object.keys(p).map(g => {
+      const t = enc({g, r:p[g], v:S.val, d:S.date});
+      const txt = `Oi, ${g}! O amigo-secreto da família foi sorteado. Abra quando estiver sozinho(a): ${link(t)}\n\nSe o link não abrir, use o código: ${t}`;
+      return `<div class="giver"><div><b>${esc(g)}</b><small>${S.seen[g] ? 'Já viu no aparelho' : 'Ainda não viu'}</small></div>
+        <div class="row">
+          <button type="button" class="ghost" data-copy="${esc(g)}">Copiar mensagem</button>
+          <a class="btn ghost" href="https://wa.me/?text=${encodeURIComponent(txt)}">WhatsApp</a>
+          <button type="button" data-show="${esc(g)}">Ver aqui</button>
+        </div><div class="copybox" hidden><p class="tip"></p><textarea readonly rows="4" aria-label="Mensagem para ${esc(g)}">${esc(txt)}</textarea></div></div>`;
+    }).join('');
+}
+
+function msgFor(g){
+  const t = enc({g, r:S.pairs[g], v:S.val, d:S.date});
+  return `Oi, ${g}! O amigo-secreto da família foi sorteado. Abra quando estiver sozinho(a): ${link(t)}\n\nSe o link não abrir, use o código: ${t}`;
+}
+
+function infoHtml(v,d){
+  return (v ? `<span>Valor: ${esc(v)}</span>` : '') + (d ? `<span>Troca: ${esc(d)}</span>` : '');
+}
+
+function addNames(raw){
+  const list = raw.split(/[,;\n]/).map(s => s.trim().replace(/\s+/g,' ')).filter(Boolean);
+  let dup = [];
+  for (const n of list) {
+    if (S.names.some(x => x.toLowerCase() === n.toLowerCase())) dup.push(n);
+    else S.names.push(n.slice(0,40));
+  }
+  $('msg').textContent = dup.length ? `Já está na lista: ${dup.join(', ')}` : '';
+}
+
+function changed(){ if (S.pairs) { S.pairs = null; S.seen = {}; $('msg').textContent = 'A lista mudou, então o sorteio anterior foi desfeito. Sorteie de novo.'; } save(); renderNames(); renderRes(); }
+
+/* Organizer: pass-the-phone overlay */
+function showHere(g){
+  const r = S.pairs[g];
+  const box = $('overBox');
+  box.innerHTML = `${giftSvg}<h2>Passe o aparelho para ${esc(g)}</h2><p>Só ${esc(g)} deve olhar a tela agora.</p><div class="row" style="justify-content:center;margin-top:20px"><button type="button" id="ovGo">Sou ${esc(g)}, mostrar</button><button type="button" class="ghost" id="ovX">Fechar</button></div>`;
+  $('over').classList.add('on');
+  $('ovGo').focus();
+  $('ovGo').onclick = () => {
+    box.innerHTML = `<p>${esc(g)}, você tirou</p><div class="name pop">${esc(r)}</div><div class="info">${infoHtml(S.val,S.date)}</div><button type="button" id="ovHide">Esconder e passar adiante</button>`;
+    $('ovHide').focus();
+    $('ovHide').onclick = () => { S.seen[g] = 1; save(); closeOver(); renderRes(); };
+  };
+  $('ovX').onclick = closeOver;
+}
+function closeOver(){ $('over').classList.remove('on'); $('overBox').innerHTML = ''; }
+
+/* Participant reveal (from link or code) */
+function reveal(o, t){
+  const box = $('revBox'), sk = 'as-visto-' + (t || enc(o)).slice(1, 41);
+  let was = false;
+  try { was = !!localStorage.getItem(sk); localStorage.setItem(sk, '1'); } catch(e) {}
+  $('reveal').classList.add('on');
+  if (was) {
+    box.innerHTML = `${giftSvg}<h2>Este link já foi aberto</h2><p>${esc(o.g)}, seu amigo-secreto já foi mostrado neste aparelho. O link vale uma vez só.</p>`;
+    return;
+  }
+  box.innerHTML = `<p>${esc(o.g)}, você tirou</p><div class="name pop">${esc(o.r)}</div><div class="info">${infoHtml(o.v,o.d)}</div><p>Grave bem: este link só mostra o nome uma vez. Guarde segredo até o dia da troca.</p>`;
+}
+function fromHash(){
+  const o = dec(location.hash);
+  if (o) reveal(o, location.hash.slice(1)); else $('reveal').classList.remove('on');
+}
+
+/* Events */
+$('addForm').addEventListener('submit', e => {
+  e.preventDefault();
+  if (S.sample) { S.names = []; S.ex = []; S.sample = false; }
+  addNames($('nameIn').value); $('nameIn').value = ''; changed(); $('nameIn').focus();
+});
+$('clearAll').onclick = () => { S.names = []; S.ex = []; S.sample = false; S.val=''; S.date=''; $('val').value=''; $('date').value=''; changed(); $('nameIn').focus(); };
+$('chips').addEventListener('click', e => {
+  const b = e.target.closest('[data-rm]'); if (!b) return;
+  const n = S.names[+b.dataset.rm];
+  S.names.splice(+b.dataset.rm, 1); S.sample = false; changed();
+});
+$('val').addEventListener('input', e => { S.val = e.target.value; save(); if (S.pairs) renderRes(); });
+$('date').addEventListener('input', e => { S.date = e.target.value; save(); if (S.pairs) renderRes(); });
+
+function doDraw(){
+  if (S.names.length < 3) { $('msg').textContent = 'Adicione pelo menos 3 pessoas.'; return; }
+  const p = solve(S.names, [], false);
+  if (!p) { $('msg').textContent = 'Não deu para sortear. Tente de novo.'; return; }
+  S.pairs = p; S.seen = {}; $('msg').textContent = ''; save(); renderRes();
+}
+$('drawBtn').onclick = doDraw;
+$('redo').onclick = () => $('confirm').classList.add('on');
+$('redoNo').onclick = () => $('confirm').classList.remove('on');
+$('redoYes').onclick = () => { $('confirm').classList.remove('on'); S.pairs = null; doDraw(); };
+
+$('res').addEventListener('click', async e => {
+  const c = e.target.closest('[data-copy]'), s = e.target.closest('[data-show]');
+  if (s) showHere(s.dataset.show);
+  if (c) {
+    const box = c.closest('.giver').querySelector('.copybox'), ta = box.querySelector('textarea'), tip = box.querySelector('.tip');
+    box.hidden = false;
+    try { await navigator.clipboard.writeText(ta.value); c.textContent = 'Copiado!'; tip.textContent = 'Mensagem copiada. Abra a conversa da pessoa no WhatsApp e cole lá (não na barra de endereços do navegador).'; }
+    catch(err) { c.textContent = 'Copie abaixo'; tip.textContent = 'Não deu para copiar sozinho. Toque na caixa abaixo, selecione tudo e copie.'; }
+    ta.focus(); ta.select();
+    setTimeout(() => { c.textContent = 'Copiar mensagem'; }, 1800);
+  }
+});
+$('codeForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const o = dec($('codeIn').value);
+  $('codeMsg').textContent = o ? '' : 'Código não reconhecido. Confira se copiou tudo.';
+  if (o) { $('codeIn').value = ''; reveal(o); }
+});
+addEventListener('keydown', e => { if (e.key === 'Escape' && $('over').classList.contains('on')) closeOver(); });
+addEventListener('hashchange', fromHash);
+
+
+function start(d){
+  if (d && d.v === 3 && d.names) S = Object.assign(S, d);
+  else { try { const v = JSON.parse(localStorage.getItem(KEY)); if (v && Array.isArray(v.names)) S = Object.assign(S, v); } catch(e) {} }
+  $('val').value = S.val || ''; $('date').value = S.date || '';
+  renderNames(); renderRes(); fromHash();
+}
+start({});
+}
+</script>
+</body>
+</html>
