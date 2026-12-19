@@ -177,7 +177,7 @@ const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const giftSvg = '<svg class="gift" viewBox="0 0 120 110" aria-hidden="true"><rect x="12" y="44" width="96" height="62" rx="6" fill="#f2b632"/><rect x="12" y="44" width="28" height="62" fill="#d99a14"/><rect x="6" y="30" width="108" height="20" rx="5" fill="#ffd36a"/><rect x="52" y="30" width="16" height="76" fill="#fff6ef"/><path d="M60 30C42 6 20 16 30 28c6 7 20 3 30 2zM60 30C78 6 100 16 90 28c-6 7-20 3-30 2z" fill="#fff6ef"/></svg>';
 
-let S = {v:3, names:[], ex:[], sample:false, val:'', date:'', noMutual:false, pairs:null, seen:{}};
+let S = {v:3, names:[], ex:[], sample:false, val:'', date:'24/12', noMutual:false, pairs:null, seen:{}};
 
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e) {} };
 
@@ -309,7 +309,7 @@ $('addForm').addEventListener('submit', e => {
   if (S.sample) { S.names = []; S.ex = []; S.sample = false; }
   addNames($('nameIn').value); $('nameIn').value = ''; changed(); $('nameIn').focus();
 });
-$('clearAll').onclick = () => { S.names = []; S.ex = []; S.sample = false; S.val=''; S.date=''; $('val').value=''; $('date').value=''; changed(); $('nameIn').focus(); };
+$('clearAll').onclick = () => { S.names = []; S.ex = []; S.sample = false; S.val=''; S.date='24/12'; $('val').value=''; $('date').value=S.date; changed(); $('nameIn').focus(); };
 $('chips').addEventListener('click', e => {
   const b = e.target.closest('[data-rm]'); if (!b) return;
   const n = S.names[+b.dataset.rm];
@@ -352,6 +352,7 @@ addEventListener('hashchange', fromHash);
 function start(d){
   if (d && d.v === 3 && d.names) S = Object.assign(S, d);
   else { try { const v = JSON.parse(localStorage.getItem(KEY)); if (v && Array.isArray(v.names)) S = Object.assign(S, v); } catch(e) {} }
+  if (!S.dv) { S.dv = 1; if (!S.date) S.date = '24/12'; save(); }
   $('val').value = S.val || ''; $('date').value = S.date || '';
   renderNames(); renderRes(); fromHash();
 }
