@@ -334,10 +334,8 @@ $('res').addEventListener('click', async e => {
   if (s) showHere(s.dataset.show);
   if (c) {
     const box = c.closest('.giver').querySelector('.copybox'), ta = box.querySelector('textarea'), tip = box.querySelector('.tip');
-    box.hidden = false;
-    try { await navigator.clipboard.writeText(ta.value); c.textContent = 'Copiado!'; tip.textContent = 'Mensagem copiada. Abra a conversa da pessoa no WhatsApp e cole lá (não na barra de endereços do navegador).'; }
-    catch(err) { c.textContent = 'Copie abaixo'; tip.textContent = 'Não deu para copiar sozinho. Toque na caixa abaixo, selecione tudo e copie.'; }
-    ta.focus(); ta.select();
+    try { await navigator.clipboard.writeText(ta.value); c.textContent = 'Copiado!'; box.hidden = true; }
+    catch(err) { c.textContent = 'Copie abaixo'; tip.textContent = 'Não deu para copiar sozinho. Toque na caixa abaixo, selecione tudo e copie.'; box.hidden = false; ta.focus(); ta.select(); }
     setTimeout(() => { c.textContent = 'Copiar mensagem'; }, 1800);
   }
 });
